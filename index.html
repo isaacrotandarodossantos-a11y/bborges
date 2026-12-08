@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Depressão: Doença ou Possessão? — Guia Digital de Compreensão e Cuidado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper: #f8faff;
+      --tint: #eef2ff;
+      --deep-950: #080c24;
+      --deep-900: #10173d;
+      --deep-800: #19245c;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --sky-300: #93c5fd;
+      --purple-600: #6d28d9;
+      --purple-500: #8b5cf6;
+      --purple-300: #c4b5fd;
+      --green-500: #10b981;
+      --green-600: #059669;
+      --gold-400: #fbbf24;
+      --line-light: #dce3f8;
+      --line-dark: rgba(165, 180, 252, 0.22);
+      --ink-dark: #0a102b;
+      --ink-muted: #4b5678;
+      --ink-light: #f8faff;
+      --ink-light-muted: #c7d2fe;
+      --red-soft: rgba(248, 113, 113, 0.1);
+      --red-border: rgba(248, 113, 113, 0.36);
+      --red-ink: #b91c1c;
+      --grad-brand: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+      --grad-brand-hover: linear-gradient(135deg, #1d4ed8 0%, #5b21b6 100%);
+      --grad-cta-violent: linear-gradient(135deg, #16a34a 0%, #10b981 50%, #059669 100%);
+      --grad-cta-violent-hover: linear-gradient(135deg, #15803d 0%, #059669 100%);
+      --grad-hero: radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.28), transparent 44%),
+                   radial-gradient(circle at 14% 86%, rgba(37, 99, 235, 0.32), transparent 48%),
+                   #080c24;
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 6px 24px rgba(8, 12, 36, 0.06);
+      --shadow-float: 0 24px 58px rgba(8, 12, 36, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 78px;
+    }
+
+    @media (min-width: 820px) {
+      body { padding-bottom: 0; }
+    }
+
+    .font-editorial { font-family: 'Newsreader', Georgia, serif; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barra de Progresso de Leitura no Topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #60a5fa, #c084fc);
+      z-index: 200;
+      transition: width 0.1s linear;
+    }
+
+    /* Movimentos de entrada e flutuação suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-slow {
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+
+    @keyframes ctaViolentPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 14px 34px rgba(16, 185, 129, 0.5), 0 0 0 0 rgba(16, 185, 129, 0.65);
+      }
+      50% {
+        transform: scale(1.018);
+        box-shadow: 0 18px 42px rgba(16, 185, 129, 0.68), 0 0 0 12px rgba(16, 185, 129, 0);
+      }
+    }
+
+    @keyframes shineSweep {
+      0% { left: -75%; }
+      60%, 100% { left: 130%; }
+    }
+
+    .btn-cta-aggressive {
+      position: relative;
+      overflow: hidden;
+      animation: ctaViolentPulse 2.1s infinite;
+    }
+
+    .btn-cta-aggressive::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      animation: shineSweep 3.2s infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .float-slow, .marquee-track, .btn-cta-aggressive, .btn-cta-aggressive::after { animation: none; }
+    }
+
+    /* 1. Barra de Topo */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 12, 36, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 14px;
+    }
+
+    .logo {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: var(--grad-brand);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-menu {
+      display: none;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--ink-light-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: color 0.18s;
+    }
+
+    .nav-menu a:hover { color: var(--purple-300); }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--grad-cta-violent);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+      transition: transform 0.15s, filter 0.18s;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    @media (min-width: 920px) {
+      .nav-menu { display: flex; }
+    }
+
+    /* 2. Hero Section com VSL */
+    .hero {
+      background: var(--grad-hero);
+      color: var(--white);
+      padding: 48px 0 64px;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding: 64px 0 76px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    @media (min-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1.08fr 1.02fr;
+        gap: 44px;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--purple-300);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sky-300);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.1vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa 0%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--ink-light-muted);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .profile-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-light-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--grad-brand);
+      color: var(--white);
+    }
+
+    .tab-feedback {
+      font-size: 0.88rem;
+      color: var(--ink-light);
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--purple-500);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta-wrap {
+      margin-bottom: 18px;
+      max-width: 500px;
+    }
+
+    .hero-cta-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      background: var(--grad-cta-violent);
+      color: var(--white);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(167, 243, 208, 0.45);
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .hero-cta-btn:hover {
+      background: var(--grad-cta-violent-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-cta-main {
+      font-size: 1rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-cta-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-light-muted);
+    }
+
+    .hero-meta-row span::before {
+      content: "◆ ";
+      color: var(--purple-300);
+    }
+
+    /* Moldura do VSL */
+    .vsl-frame {
+      background: var(--deep-900);
+      border: 2px solid var(--purple-500);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .vsl-video-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #040612;
+    }
+
+    .vsl-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 2px 4px;
+    }
+
+    .vsl-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-light-muted);
+    }
+
+    .vsl-sound-btn {
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      background: rgba(139, 92, 246, 0.2);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .vsl-sound-btn:hover {
+      background: rgba(139, 92, 246, 0.36);
+    }
+
+    /* Faixa Contínua (Marquee) */
+    .marquee-bar {
+      background: var(--grad-brand);
+      color: var(--white);
+      padding: 13px 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeMove 24s linear infinite;
+    }
+
+    .marquee-set {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .marquee-sep { color: var(--purple-300); }
+
+    @keyframes marqueeMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Seções e Diagramação Editorial */
+    section.sec-light {
+      background: var(--white);
+      color: var(--ink-dark);
+      padding: 72px 0;
+    }
+
+    section.sec-soft {
+      background: var(--paper);
+      color: var(--ink-dark);
+      padding: 72px 0;
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    section.sec-dark {
+      background: var(--grad-hero);
+      color: var(--white);
+      padding: 72px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .sec-head-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .sec-kicker-dark {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--purple-600);
+    }
+
+    .sec-kicker-light {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--purple-300);
+    }
+
+    .sec-light h2, .sec-soft h2 {
+      font-size: clamp(1.65rem, 3.3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--deep-950);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .sec-dark h2 {
+      font-size: clamp(1.65rem, 3.3vw, 2.3rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .lead-dark {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .lead-light {
+      font-size: 1.02rem;
+      color: var(--ink-light-muted);
+      max-width: 680px;
+    }
+
+    /* História do Autor (Acidente nos EUA -> Depressão) */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .story-grid {
+        grid-template-columns: 0.82fr 1.18fr;
+        gap: 44px;
+      }
+    }
+
+    .author-photo-card {
+      background: var(--deep-900);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-float);
+      max-width: 390px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .author-photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+    }
+
+    .author-photo-caption {
+      padding: 12px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .author-photo-caption strong {
+      font-size: 0.98rem;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .author-photo-caption span {
+      font-size: 0.8rem;
+      color: var(--purple-300);
+      font-weight: 600;
+    }
+
+    .story-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      font-size: 0.98rem;
+      color: var(--ink-light-muted);
+    }
+
+    .story-paragraphs strong {
+      color: var(--white);
+    }
+
+    .story-highlight {
+      margin-top: 8px;
+      background: rgba(139, 92, 246, 0.14);
+      border-left: 4px solid var(--purple-500);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px;
+      color: var(--white);
+      font-size: 0.96rem;
+    }
+
+    /* 3. Conscientização e Empatia */
+    .empathy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .empathy-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 44px;
+      }
+    }
+
+    .illustration-frame {
+      background: linear-gradient(160deg, var(--paper) 0%, var(--tint) 100%);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .illustration-caption {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+
+    .pill-item {
+      background: var(--tint);
+      border: 1px solid var(--line-light);
+      color: var(--deep-900);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 999px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .pill-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-500);
+    }
+
+    .turn-box {
+      background: linear-gradient(125deg, var(--deep-950) 0%, #1d184d 100%);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border-left: 5px solid var(--purple-500);
+    }
+
+    .turn-box p {
+      font-size: 1.02rem;
+      color: var(--ink-light);
+    }
+
+    .turn-box strong { color: var(--purple-300); }
+
+    /* 4. Bloco de Entrega ("VOCÊ RECEBE NA HORA") */
+    .deliver-card {
+      background: var(--deep-900);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .deliver-card {
+        grid-template-columns: 0.82fr 1.38fr;
+        padding: 40px 38px;
+        gap: 38px;
+      }
+    }
+
+    .cover-art-wrap {
+      max-width: 260px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      box-shadow: -10px 18px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .check-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 16px;
+    }
+
+    .check-ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.94rem;
+    }
+
+    .ck-dark {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(196, 181, 253, 0.45);
+      color: var(--purple-300);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .ck-light {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--tint);
+      border: 1px solid var(--line-light);
+      color: var(--purple-600);
+      font-weight: 800;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    /* 5. Comparativo */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .vs-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .vs-box {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .vs-box.bad {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+    }
+
+    .vs-box.good {
+      background: var(--paper);
+      border: 2px solid var(--purple-600);
+      box-shadow: var(--shadow-card);
+    }
+
+    .vs-header {
+      padding: 15px 22px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .vs-box.bad .vs-header {
+      background: rgba(248, 113, 113, 0.14);
+      color: var(--red-ink);
+    }
+
+    .vs-box.good .vs-header {
+      background: var(--grad-brand);
+      color: var(--white);
+    }
+
+    .vs-list {
+      list-style: none;
+      padding: 20px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 0.94rem;
+    }
+
+    .vs-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .x-ico { color: var(--red-ink); font-weight: 800; flex-shrink: 0; }
+    .v-ico { color: var(--purple-600); font-weight: 800; flex-shrink: 0; }
+
+    /* 6. Benefícios (01 a 04) */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .card-b {
+      background: var(--deep-900);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      transition: border-color 0.22s, transform 0.22s;
+    }
+
+    .card-b:hover {
+      border-color: var(--purple-300);
+      transform: translateY(-4px);
+    }
+
+    .num-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--grad-brand);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card-b h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .card-b p {
+      font-size: 0.93rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* Prévia Editorial */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .preview-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .excerpt-card {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .excerpt-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--line-light);
+    }
+
+    .excerpt-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue-600);
+    }
+
+    .excerpt-card blockquote {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--deep-950);
+      border-left: 3px solid var(--purple-600);
+      padding-left: 14px;
+      margin-bottom: 12px;
+    }
+
+    .excerpt-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* 7. Filtro de Público */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .fit-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .fit-card {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .fit-card.is-for { border-top: 4px solid var(--purple-600); }
+    .fit-card.not-for { border-top: 4px solid #94a3b8; }
+
+    .fit-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--deep-950);
+      margin-bottom: 14px;
+    }
+
+    /* 8. Por dentro do guia (Pilares) */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-row {
+      background: var(--deep-900);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .step-row:hover {
+      transform: translateX(4px);
+      border-color: var(--purple-300);
+    }
+
+    @media (min-width: 640px) {
+      .step-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+      }
+    }
+
+    .step-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--grad-brand);
+      padding: 5px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+      align-self: flex-start;
+    }
+
+    .step-row h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .step-row p {
+      font-size: 0.92rem;
+      color: var(--ink-light-muted);
+    }
+
+    /* 9. Encerramento Transparente */
+    .why-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .why-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .why-card {
+      background: var(--paper);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .why-card span {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--purple-600);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .why-card h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--deep-950);
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .disclaimer-box {
+      background: var(--tint);
+      border: 1px solid var(--line-light);
+      border-left: 4px solid var(--purple-600);
+      border-radius: var(--radius-sm);
+      padding: 20px 24px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 44px;
+    }
+
+    .disclaimer-box strong { color: var(--deep-950); }
+
+    /* BLOCO FINAL DE DECISÃO / CTA VIOLENTO + PARCELAS + SELO 7 DIAS */
+    .final-buy-box {
+      background: linear-gradient(160deg, #080c24 0%, #151042 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px 26px;
+      border: 2px solid var(--green-500);
+      box-shadow: 0 26px 64px rgba(8, 12, 36, 0.55);
+      max-width: 740px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .final-buy-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .final-buy-box h3 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.025em;
+      line-height: 1.14;
+      margin-bottom: 10px;
+    }
+
+    .final-buy-sub {
+      font-size: 0.98rem;
+      color: var(--ink-light-muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .price-zone {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+      margin-bottom: 22px;
+    }
+
+    .price-tag-top {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--sky-300);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .price-installment-hero {
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin: 8px 0 4px;
+    }
+
+    .price-installment-hero small {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .price-cash-line {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .installments-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px auto 10px;
+      max-width: 520px;
+    }
+
+    .inst-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      color: var(--ink-light);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .inst-pill.highlight {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+
+    .price-note {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--ink-light-muted);
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--grad-cta-violent);
+      color: var(--white);
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(167, 243, 208, 0.5);
+      transition: background 0.18s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--grad-cta-violent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary-main {
+      font-weight: 800;
+      font-size: clamp(1.02rem, 2.5vw, 1.22rem);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    .btn-primary-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #d1fae5;
+    }
+
+    /* Selo de 7 Dias de Garantia */
+    .guarantee-box {
+      margin-top: 22px;
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    @media (min-width: 600px) {
+      .guarantee-box {
+        flex-direction: row;
+        text-align: left;
+        padding: 18px 22px;
+      }
+    }
+
+    .guarantee-seal-svg {
+      flex-shrink: 0;
+      width: 82px;
+      height: 82px;
+    }
+
+    .guarantee-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+    }
+
+    .guarantee-text p {
+      font-size: 0.84rem;
+      color: var(--ink-light-muted);
+      line-height: 1.45;
+    }
+
+    .secure-strip {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ink-light-muted);
+    }
+
+    /* Quebra de Objeções (FAQ — Agora Abaixo da Oferta) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 840px;
+    }
+
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--purple-500);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--deep-950);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--purple-600);
+    }
+
+    details.faq-item[open] summary::after { content: "−"; }
+
+    details.faq-item p {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-light);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Barra Fixa Mobile */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: rgba(8, 12, 36, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .mobile-bar { display: none; }
+    }
+
+    .mobile-bar-price {
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .mobile-bar-price small {
+      display: block;
+      font-size: 0.68rem;
+      color: #6ee7b7;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .mobile-bar-price strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .mobile-bar-btn {
+      text-decoration: none;
+      background: var(--grad-cta-violent);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+      white-space: nowrap;
+    }
+
+    /* Footer com Instagram */
+    footer {
+      background: #040612;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 38px 20px;
+      font-size: 0.84rem;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .footer-insta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(196, 181, 253, 0.35);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .footer-insta-link:hover {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: var(--purple-300);
+      transform: translateY(-2px);
+    }
+
+    footer p + p { margin-top: 6px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 1. BARRA DE TOPO -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-badge">Guia</span>
+        <span>Depressão: Doença ou Possessão?</span>
+      </a>
+      <nav class="nav-menu" aria-label="Navegação principal">
+        <a href="#historia">História</a>
+        <a href="#entrega">O que você vai ver</a>
+        <a href="#previa">Prévia</a>
+        <a href="#publico">Para quem é</a>
+        <a href="#pilares">Pilares</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a href="#comprar" class="nav-cta">QUERO ACESSO AGORA →</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION COM VSL -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal is-visible">
+        <span class="kicker">
+          <span class="kicker-dot"></span>
+          GUIA PRÁTICO • COMPREENSÃO E ROTINA
+        </span>
+        <h1>Pare de se cobrar como se fosse fraqueza. <span>Tenha clareza para atravessar os dias pesados.</span></h1>
+        <p class="hero-sub">
+          Assista ao vídeo ao lado e veja por que a leitura direta, com passos práticos no seu ritmo, ajuda a unir ciência, acolhimento e fé sem culpa.
+        </p>
+
+        <div class="profile-tabs" role="tablist" aria-label="Selecione seu momento">
+          <button type="button" class="tab-btn active" data-tab="self" role="tab" aria-selected="true">Estou passando por isso</button>
+          <button type="button" class="tab-btn" data-tab="family" role="tab" aria-selected="false">Quero ajudar alguém</button>
+        </div>
+        <p class="tab-feedback" id="tabFeedback">
+          <strong>Para você:</strong> entenda o que acontece por dentro sem rótulos de culpa, respeite seus limites e dê micro-passos possíveis no seu tempo.
+        </p>
+
+        <div class="hero-cta-wrap">
+          <a href="#comprar" class="hero-cta-btn btn-cta-aggressive">
+            <span class="hero-cta-main">QUERO DESTRAVAR MEU ACESSO AGORA →</span>
+            <span class="hero-cta-sub">Por apenas 6x de R$ 5,57 ou R$ 29,70 à vista • 7 dias de garantia</span>
+          </a>
+        </div>
+
+        <div class="hero-meta-row">
+          <span>Bruno Borges • 17 capítulos</span>
+          <span>Leitura no seu ritmo</span>
+          <span>Acesso digital imediato</span>
+        </div>
+      </div>
+
+      <div class="vsl-frame reveal is-visible reveal-delay-1">
+        <div class="vsl-video-box">
+          <div style="padding:75% 0 0 0;position:relative;">
+            <iframe id="vslPlayer" src="https://player.vimeo.com/video/1253756480?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="VSL"></iframe>
+          </div>
+        </div>
+        <div class="vsl-footer">
+          <span class="vsl-caption" id="vslStatus">Vídeo iniciado sem áudio — clique para ativar o som</span>
+          <button type="button" class="vsl-sound-btn" id="vslSoundBtn">🔊 Ativar som</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faixa Horizontal Contínua (Marquee) -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <span>CLAREZA NO DIA A DIA</span> <span class="marquee-sep">•</span>
+        <span>PASSOS POSSÍVEIS</span> <span class="marquee-sep">•</span>
+        <span>SEM CULPA</span> <span class="marquee-sep">•</span>
+        <span>7 DIAS DE GARANTIA</span> <span class="marquee-sep">•</span>
+        <span>NO SEU RITMO</span> <span class="marquee-sep">•</span>
+      </div>
+      <div class="marquee-set">
+        <span>CLAREZA NO DIA A DIA</span> <span class="marquee-sep">•</span>
+        <span>PASSOS POSSÍVEIS</span> <span class="marquee-sep">•</span>
+        <span>SEM CULPA</span> <span class="marquee-sep">•</span>
+        <span>7 DIAS DE GARANTIA</span> <span class="marquee-sep">•</span>
+        <span>NO SEU RITMO</span> <span class="marquee-sep">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTÓRIA DO AUTOR (ACIDENTE NOS ESTADOS UNIDOS -> DEPRESSÃO) -->
+  <section class="sec-dark" id="historia">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="author-photo-card reveal float-slow">
+          <img src="foto-bruno-borges.jpg" alt="Bruno Borges, autor do guia Depressão: Doença ou Possessão?" />
+          <div class="author-photo-caption">
+            <strong>Bruno Borges</strong>
+            <span>Autor • Sobreviveu a um acidente grave nos EUA</span>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <span class="sec-kicker-light">A HISTÓRIA POR TRÁS DO LIVRO</span>
+          <h2>“Esse acidente nos Estados Unidos que quase me matou me levou à depressão.”</h2>
+
+          <div class="story-paragraphs" style="margin-top: 16px;">
+            <p>
+              Por fora, parecia que a parte mais difícil tinha acabado no instante em que o impacto passou e eu sobrevivi. Mas quem já passou por um <strong>acidente grave nos Estados Unidos</strong>, longe de casa e encarando a possibilidade real de perder a vida, sabe que o choque não termina quando a emergência acaba.
+            </p>
+            <p>
+              Depois que o corpo começou a tentar se recuperar, veio o peso silencioso: noites difíceis, cansaço que não ia embora, lembranças que insistiam em voltar e uma sensação de desconexão que eu não conseguia explicar para quem olhava de fora e achava que eu deveria estar apenas “alegre por estar vivo”.
+            </p>
+            <p>
+              Nesse processo, enfrentei a confusão de muitos ao redor — entre achar que era simples falta de força, cobrar reação rápida ou reduzir tudo a um rótulo espiritual sem escuta. Foi caminhando por essa dor real que nasceu a necessidade de escrever com honestidade, sem julgamentos e com equilíbrio.
+            </p>
+          </div>
+
+          <div class="story-highlight">
+            <strong>Por que este guia existe:</strong> para que você ou alguém que você ama não enfrente dias pesados no escuro, confundindo dor profunda com fraqueza moral ou falta de fé.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONSCIENTIZAÇÃO E EMPATIA -->
+  <section class="sec-light">
+    <div class="wrap">
+      <div class="empathy-grid">
+        <div class="reveal">
+          <span class="sec-kicker-dark">COMPREENSÃO SEM JULGAMENTO</span>
+          <h2>O que pesa por dentro nem sempre aparece por fora.</h2>
+          <p class="lead-dark" style="margin-top: 12px;">
+            Muita gente acorda, cumpre horários, sorri por educação e diz que está tudo bem — enquanto enfrenta um peso silencioso que poucos enxergam.
+          </p>
+
+          <div class="pills-row">
+            <span class="pill-item">Cansaço que não passa com descanso</span>
+            <span class="pill-item">Falta de energia para coisas simples</span>
+            <span class="pill-item">Culpa por não dar conta</span>
+            <span class="pill-item">Isolamento</span>
+            <span class="pill-item">Sobrecarga emocional</span>
+            <span class="pill-item">Dias cinzentos</span>
+          </div>
+
+          <div class="turn-box">
+            <p>
+              <strong>Entender o que está acontecendo e ter um norte simples ajuda a não caminhar no escuro.</strong> Quando a dor deixa de ser confundida com falta de caráter ou ausência de fé, abre-se espaço para um cuidado real e humano.
+            </p>
+          </div>
+        </div>
+
+        <div class="illustration-frame reveal reveal-delay-1 float-slow">
+          <svg viewBox="0 0 320 260" width="100%" height="auto" role="img" aria-label="Ilustração simbólica de clareza, luz e cuidado em tons de azul e roxo">
+            <defs>
+              <linearGradient id="skyOrb" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.24" />
+              </linearGradient>
+              <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#2563eb" />
+                <stop offset="100%" stop-color="#6d28d9" />
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="304" height="244" rx="16" fill="#ffffff" stroke="#dce3f8" />
+            <circle cx="160" cy="112" r="76" fill="url(#skyOrb)" />
+            <circle cx="160" cy="112" r="46" fill="#eef2ff" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M160 218 C158 175, 160 135, 162 82" fill="none" stroke="url(#leafGrad)" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M160 162 C132 156, 112 136, 114 114 C136 116, 152 134, 160 162 Z" fill="#2563eb" opacity="0.88" />
+            <path d="M161 136 C188 128, 208 108, 206 86 C184 90, 168 108, 161 136 Z" fill="#6d28d9" opacity="0.88" />
+            <path d="M162 96 C154 74, 162 56, 174 48 C178 68, 172 84, 162 96 Z" fill="#8b5cf6" />
+            <line x1="76" y1="218" x2="244" y2="218" stroke="#c7d2fe" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <p class="illustration-caption">Cuidado que integra mente, emoções e fé — um passo de cada vez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BLOCO DE ENTREGA ("VOCÊ RECEBE NA HORA") -->
+  <section class="sec-dark" id="entrega">
+    <div class="wrap">
+      <div class="deliver-card reveal">
+        <div class="cover-art-wrap float-slow">
+          <svg viewBox="0 0 260 360" width="100%" height="auto" role="img" aria-label="Capa digital do guia Depressão: Doença ou Possessão? de Bruno Borges">
+            <defs>
+              <linearGradient id="coverBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d4ed8" />
+                <stop offset="55%" stop-color="#5b21b6" />
+                <stop offset="100%" stop-color="#080c24" />
+              </linearGradient>
+            </defs>
+            <rect width="260" height="360" fill="url(#coverBg)" />
+            <rect x="14" y="14" width="232" height="332" rx="10" fill="none" stroke="rgba(196,181,253,0.35)" />
+            <text x="28" y="44" fill="#c4b5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" letter-spacing="1.4">FÉ • CIÊNCIA • AMOR • ESPERANÇA</text>
+            <text x="28" y="96" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="800">DEPRESSÃO</text>
+            <text x="28" y="122" fill="#93c5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">DOENÇA OU POSSESSÃO?</text>
+            <line x1="28" y1="138" x2="148" y2="138" stroke="#c4b5fd" stroke-width="2" />
+            <text x="28" y="164" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Análise clara e humana sobre</text>
+            <text x="28" y="179" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">a dor que muitos enfrentam</text>
+            <text x="28" y="194" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">em silêncio.</text>
+            <circle cx="130" cy="248" r="34" fill="rgba(255,255,255,0.08)" stroke="rgba(196,181,253,0.45)" />
+            <path d="M130 225 V271 M114 241 H146" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="28" y1="306" x2="232" y2="306" stroke="rgba(255,255,255,0.2)" />
+            <text x="28" y="326" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1">BRUNO BORGES</text>
+          </svg>
+        </div>
+
+        <div>
+          <span class="sec-kicker-light">VOCÊ RECEBE NA HORA</span>
+          <h2>Depressão: Doença ou Possessão?</h2>
+          <p class="lead-light" style="margin-top: 8px; margin-bottom: 14px;">
+            O que você encontra na prática ao liberar seu acesso digital:
+          </p>
+          <ul class="check-ul">
+            <li><span class="ck-dark">✓</span><span>Entender sinais e gatilhos comuns sem confundir tristeza passageira, quadro clínico ou questões espirituais.</span></li>
+            <li><span class="ck-dark">✓</span><span>Reduzir a autocobrança em dias difíceis e lidar melhor com pensamentos pesados.</span></li>
+            <li><span class="ck-dark">✓</span><span>Construir micro-hábitos viáveis para quando a energia está baixa, sem exigir perfeição.</span></li>
+            <li><span class="ck-dark">✓</span><span>Comunicar o que sente sem se sentir um peso — e saber acolher quem está próximo com escuta real.</span></li>
+            <li><span class="ck-dark">✓</span><span>Saber quando e como buscar apoio profissional, unindo ciência, rede de apoio e fé com equilíbrio.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPARATIVO -->
+  <section class="sec-light">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-dark">VIRADA DE CHAVE</span>
+        <h2>Do esgotamento / improviso para um norte mais claro</h2>
+        <p class="lead-dark">
+          A forma como você enxerga e conduz os dias difíceis muda o peso que carrega:
+        </p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-box bad reveal">
+          <div class="vs-header">× Quando tudo vira peso e cobrança</div>
+          <ul class="vs-list">
+            <li><span class="x-ico">×</span><span>Se cobrar produtividade normal em dias de exaustão.</span></li>
+            <li><span class="x-ico">×</span><span>Guardar tudo sozinho por vergonha ou medo de julgamento.</span></li>
+            <li><span class="x-ico">×</span><span>Tentar resolver tudo de uma vez e desistir.</span></li>
+            <li><span class="x-ico">×</span><span>Confundir sintoma com falta de caráter.</span></li>
+          </ul>
+        </div>
+
+        <div class="vs-box good reveal reveal-delay-1">
+          <div class="vs-header">✓ Com mais clareza e passos realistas</div>
+          <ul class="vs-list">
+            <li><span class="v-ico">✓</span><span>Respeitar o ritmo possível sem abandonar o cuidado.</span></li>
+            <li><span class="v-ico">✓</span><span>Ter referências simples para os dias difíceis.</span></li>
+            <li><span class="v-ico">✓</span><span>Pedir ou organizar apoio com mais leveza.</span></li>
+            <li><span class="v-ico">✓</span><span>Dar um passo pequeno de cada vez.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BENEFÍCIOS (01 A 04) -->
+  <section class="sec-dark">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-light">O QUE MUDA NA PRÁTICA</span>
+        <h2>Quatro frentes para apoiar sua jornada</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="card-b reveal">
+          <span class="num-pill">01</span>
+          <h3>Compreender o que está acontecendo sem tanta culpa</h3>
+          <p>Separe a pessoa do quadro que ela está atravessando, com explicação simples, honesta e sem julgamentos.</p>
+        </div>
+
+        <div class="card-b reveal reveal-delay-1">
+          <span class="num-pill">02</span>
+          <h3>Criar micro-passos possíveis para dias difíceis</h3>
+          <p>Ideias práticas pensadas para quando a energia está baixa, sem exigir perfeição ou saltos irreais.</p>
+        </div>
+
+        <div class="card-b reveal reveal-delay-2">
+          <span class="num-pill">03</span>
+          <h3>Lidar melhor com a cobrança e os pensamentos pesados</h3>
+          <p>Ferramentas práticas para não amplificar o sofrimento no dia a dia nem cair em extremos.</p>
+        </div>
+
+        <div class="card-b reveal reveal-delay-3">
+          <span class="num-pill">04</span>
+          <h3>Fortalecer a rede de apoio e o cuidado contínuo</h3>
+          <p>Como organizar conversas, rotina e busca por ajuda profissional com mais segurança e clareza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRÉVIA EDITORIAL -->
+  <section class="sec-soft" id="previa">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-dark">POR DENTRO DAS PÁGINAS</span>
+        <h2>Veja o tom direto e acolhedor que você encontra na leitura</h2>
+        <p class="lead-dark">
+          Cada capítulo traz reflexões curtas, blocos <em>"Pare e Reflita"</em> e princípios práticos para aplicar sem sobrecarga:
+        </p>
+      </div>
+
+      <div class="preview-grid">
+        <div class="excerpt-card reveal">
+          <div class="excerpt-top-bar">
+            <span class="excerpt-label">Capítulo 01 • Quando a dor grita em silêncio</span>
+            <span style="font-size: 0.75rem; color: var(--ink-muted); font-weight: 600;">Páginas de reflexão</span>
+          </div>
+          <blockquote class="font-editorial">“Você não é definido pela sua dor. Você não é um fracasso porque está enfrentando um tempo difícil.”</blockquote>
+          <p>Uma abordagem que diferencia a identidade da pessoa do momento difícil que ela atravessa, aliviando a culpa desnecessária.</p>
+        </div>
+
+        <div class="excerpt-card reveal reveal-delay-1">
+          <div class="excerpt-top-bar">
+            <span class="excerpt-label">Capítulo 08 • Quando ciência e fé caminham juntas</span>
+            <span style="font-size: 0.75rem; color: var(--ink-muted); font-weight: 600;">Equilíbrio prático</span>
+          </div>
+          <blockquote class="font-editorial">“A restauração costuma acontecer quando diferentes cuidados trabalham juntos. Nunca despreze os pequenos avanços.”</blockquote>
+          <p>Mostra na prática como acompanhamento médico, terapia, apoio familiar e fé cooperam sem competição.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FILTRO DE PÚBLICO -->
+  <section class="sec-light" id="publico">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-dark">FILTRO DE PÚBLICO</span>
+        <h2>Direto ao ponto sobre para quem é este material</h2>
+      </div>
+
+      <div class="fit-grid">
+        <div class="fit-card is-for reveal">
+          <h3>✓ É para você se…</h3>
+          <ul class="check-ul">
+            <li><span class="ck-light">✓</span><span>Quer entender melhor o que sente ou o que alguém próximo está passando.</span></li>
+            <li><span class="ck-light">✓</span><span>Busca leitura simples e sem enrolação, fácil de acompanhar mesmo cansado.</span></li>
+            <li><span class="ck-light">✓</span><span>Quer passos aplicáveis à rotina real e equilíbrio responsável.</span></li>
+          </ul>
+        </div>
+
+        <div class="fit-card not-for reveal reveal-delay-1">
+          <h3>✕ Não é para você se…</h3>
+          <ul class="check-ul">
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Procura promessa de cura instantânea ou fórmula mágica.</span></li>
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Quer substituir acompanhamento médico ou psicológico especializado.</span></li>
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Não quer lidar com mudanças graduais no ritmo possível.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. POR DENTRO DO GUIA (PILARES) -->
+  <section class="sec-dark" id="pilares">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-light">POR DENTRO DO GUIA</span>
+        <h2>A progressão do conteúdo em 4 pilares</h2>
+        <p class="lead-light">
+          Uma trilha clara e acolhedora ao longo dos 17 capítulos:
+        </p>
+      </div>
+
+      <div class="steps-list">
+        <div class="step-row reveal">
+          <span class="step-badge">01</span>
+          <div>
+            <h3>Entendendo o quadro e tirando o peso da culpa</h3>
+            <p>Quando a dor grita em silêncio, a diferença entre tristeza e depressão e o enfrentamento do estigma.</p>
+          </div>
+        </div>
+
+        <div class="step-row reveal reveal-delay-1">
+          <span class="step-badge">02</span>
+          <div>
+            <h3>Sobrevivendo e organizando os dias mais difíceis</h3>
+            <p>Como atravessar períodos de exaustão, lidar com o silêncio e avançar um passo de cada vez.</p>
+          </div>
+        </div>
+
+        <div class="step-row reveal reveal-delay-2">
+          <span class="step-badge">03</span>
+          <div>
+            <h3>Pequenos hábitos e relações no dia a dia</h3>
+            <p>O papel do perdão, como apoiar quem sofre sem minimizar a dor e o esclarecimento entre doença e espiritualidade.</p>
+          </div>
+        </div>
+
+        <div class="step-row reveal reveal-delay-3">
+          <span class="step-badge">04</span>
+          <div>
+            <h3>Cuidado contínuo e quando buscar ajuda</h3>
+            <p>Como manter a constância, respeitar o tempo do processo e unir apoio profissional, rede próxima e fé.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ENCERRAMENTO TRANSPARENTE + CTA VIOLENTO + PARCELAS + SELO 7 DIAS -->
+  <section class="sec-light" id="transparencia">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-dark">POR QUE ESTE MATERIAL</span>
+        <h2>Transparência, clareza e responsabilidade</h2>
+      </div>
+
+      <div class="why-3 reveal">
+        <div class="why-card">
+          <span>01</span>
+          <h4>Linguagem simples e humana</h4>
+          <p>Sem jargões complicados nem julgamentos — escrita direta para ser compreendida com calma.</p>
+        </div>
+
+        <div class="why-card">
+          <span>02</span>
+          <h4>Foco no que é aplicável</h4>
+          <p>Orientações realistas e reflexões práticas para apoiar a rotina possível, sem promessas milagrosas.</p>
+        </div>
+
+        <div class="why-card">
+          <span>03</span>
+          <h4>Acesso digital imediato</h4>
+          <p>Receba o material logo após a confirmação e leia no seu ritmo, onde e quando precisar.</p>
+        </div>
+      </div>
+
+      <div class="disclaimer-box reveal">
+        <p>
+          <strong>Aviso importante:</strong> Este material tem caráter educativo e informativo e não substitui acompanhamento médico, psicológico ou psiquiátrico. Em momentos de crise, sofrimento intenso ou risco de autoextermínio, procure ajuda profissional imediatamente. No Brasil, você pode ligar gratuitamente para o <strong>CVV (188)</strong> — atendimento 24 horas, sigiloso — ou buscar a UBS ou CAPS mais próximo.
+        </p>
+      </div>
+
+      <div class="final-buy-box reveal" id="comprar">
+        <span class="final-buy-tag">⚡ LIBERAÇÃO IMEDIATA • RISCO ZERO POR 7 DIAS</span>
+        <h3>Chega de carregar esse peso no escuro: garanta seu guia agora</h3>
+        <p class="final-buy-sub">
+          Menos que um lanche no mês para ter clareza, alívio da culpa e passos reais nas mãos hoje mesmo.
+        </p>
+
+        <div class="price-zone">
+          <span class="price-tag-top">Pagamento único • Sem mensalidades</span>
+          <div class="price-installment-hero"><small>6x de</small> R$ 5,57</div>
+          <div class="price-cash-line">ou R$ 29,70 à vista no PIX ou Cartão</div>
+
+          <div class="installments-pills" aria-label="Opções de parcelamento disponíveis no checkout">
+            <span class="inst-pill highlight">6x R$ 5,57</span>
+            <span class="inst-pill">5x R$ 6,58</span>
+            <span class="inst-pill">4x R$ 8,09</span>
+            <span class="inst-pill">3x R$ 10,60</span>
+            <span class="inst-pill">2x R$ 15,63</span>
+            <span class="inst-pill">1x R$ 29,70</span>
+          </div>
+
+          <span class="price-note">Acesso imediato no celular, tablet ou computador logo após confirmar</span>
+        </div>
+
+        <a href="https://pay.kiwify.com.br/crl2dzB" target="_blank" rel="noopener noreferrer" class="btn-primary btn-cta-aggressive js-checkout">
+          <span class="btn-primary-main">QUERO MEU ACESSO AGORA POR 6X DE R$ 5,57 →</span>
+          <span class="btn-primary-sub">Ou R$ 29,70 à vista • Entrega imediata e 100% segura via Kiwify</span>
+        </a>
+
+        <!-- SELO DE 7 DIAS DE GARANTIA -->
+        <div class="guarantee-box">
+          <svg class="guarantee-seal-svg" viewBox="0 0 120 120" role="img" aria-label="Selo de 7 Dias de Garantia Incondicional">
+            <defs>
+              <linearGradient id="goldSeal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="50%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
+              <linearGradient id="innerSeal" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e1b4b" />
+                <stop offset="100%" stop-color="#080c24" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="url(#goldSeal)" />
+            <circle cx="60" cy="60" r="49" fill="url(#innerSeal)" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="60" y="34" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">GARANTIA</text>
+            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="800">7</text>
+            <text x="60" y="84" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.4">DIAS</text>
+            <text x="60" y="98" text-anchor="middle" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="700" letter-spacing="0.8">100% SEGURO</text>
+          </svg>
+          <div class="guarantee-text">
+            <strong>Garantia Incondicional de 7 Dias • Risco Zero</strong>
+            <p>
+              Leia, aplique e avalie o guia com calma. Se dentro de <strong>7 dias</strong> você sentir que o material não ajudou, basta solicitar o reembolso na Kiwify e devolvemos <strong>100% do seu dinheiro</strong>, sem burocracia e sem perguntas.
+            </p>
+          </div>
+        </div>
+
+        <div class="secure-strip">
+          <span>🔒 Checkout Kiwify blindado</span>
+          <span>⚡ Entrega automática na hora</span>
+          <span>🛡️ 7 dias de garantia total</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEBRA DE OBJEÇÕES (FAQ ABAIXO DO BLOCO DE COMPRA) -->
+  <section class="sec-soft" id="duvidas">
+    <div class="wrap">
+      <div class="sec-head-flex reveal">
+        <span class="sec-kicker-dark">PERGUNTAS FREQUENTES (FAQ)</span>
+        <h2>Dúvidas comuns antes de garantir seu acesso</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <details class="faq-item">
+          <summary>“E se eu estiver cansado demais para ler um livro inteiro?”</summary>
+          <p>O material foi pensado para dias de pouca energia: capítulos organizados com clareza, leitura direta e pausas <em>"Pare e Reflita"</em> para você avançar um pouco de cada vez, sem pressão.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>“Isso vai dizer que depressão é só falta de fé ou só questão espiritual?”</summary>
+          <p>Não. O guia rejeita os extremos e mostra com equilíbrio o que a ciência observa, o que as Escrituras ensinam e por que o cuidado integral respeita corpo, mente, emoções e espiritualidade.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>“Substitui médico, psicólogo ou remédio?”</summary>
+          <p>De forma alguma. Ele tem caráter educativo e reflexivo e incentiva ativamente o acompanhamento médico e psicológico quando necessário.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>“Como funciona o pagamento, parcelamento e a garantia de 7 dias?”</summary>
+          <p>Você pode pagar <strong>R$ 29,70 à vista</strong> (PIX ou cartão) ou parcelar no cartão em até <strong>6x de R$ 5,57</strong> (também disponível em 2x de R$ 15,63, 3x de R$ 10,60, 4x de R$ 8,09 ou 5x de R$ 6,58). O acesso digital chega na hora e você tem <strong>7 dias de garantia incondicional</strong> para pedir reembolso integral se não ficar satisfeito.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ COM INSTAGRAM -->
+  <footer>
+    <div class="wrap">
+      <a href="https://www.instagram.com/apbrunoborges" target="_blank" rel="noopener noreferrer" class="footer-insta-link" aria-label="Instagram oficial de Bruno Borges">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram Oficial: @apbrunoborges</span>
+      </a>
+      <p><strong>Depressão: Doença ou Possessão?</strong> — Bruno Borges • Todos os direitos reservados.</p>
+      <p>Conteúdo digital informativo • Compra segura via Kiwify • 7 dias de garantia.</p>
+    </div>
+  </footer>
+
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <script>
+    const progressEl = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressEl.style.width = pct + '%';
+    }, { passive: true });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach((el) => observer.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabFeedback = document.getElementById('tabFeedback');
+    const messages = {
+      self: '<strong>Para você:</strong> entenda o que acontece por dentro sem rótulos de culpa, respeite seus limites e dê micro-passos possíveis no seu tempo.',
+      family: '<strong>Para quem apoia:</strong> aprenda a escutar sem minimizar a dor, evitar frases que aumentam a culpa e incentivar o cuidado com carinho.'
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        tabFeedback.innerHTML = messages[btn.getAttribute('data-tab')];
+      });
+    });
+
+    // Controle do VSL Vimeo (ativar som com 1 clique)
+    const vslIframe = document.getElementById('vslPlayer');
+    const vslSoundBtn = document.getElementById('vslSoundBtn');
+    const vslStatus = document.getElementById('vslStatus');
+    if (window.Vimeo && vslIframe && vslSoundBtn) {
+      const vimeoPlayer = new Vimeo.Player(vslIframe);
+      let isMuted = true;
+      vslSoundBtn.addEventListener('click', () => {
+        if (isMuted) {
+          vimeoPlayer.setMuted(false).then(() => {
+            vimeoPlayer.setVolume(1);
+            isMuted = false;
+            vslSoundBtn.textContent = '🔇 Silenciar';
+            vslStatus.textContent = 'Áudio ativado';
+          }).catch(() => {});
+        } else {
+          vimeoPlayer.setMuted(true).then(() => {
+            isMuted = true;
+            vslSoundBtn.textContent = '🔊 Ativar som';
+            vslStatus.textContent = 'Vídeo iniciado sem áudio — clique para ativar o som';
+          }).catch(() => {});
+        }
+      });
+    }
+
+    document.querySelectorAll('.js-checkout').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (typeof fbq === 'function') {
+          fbq('track', 'InitiateCheckout', { value: 29.70, currency: 'BRL' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
