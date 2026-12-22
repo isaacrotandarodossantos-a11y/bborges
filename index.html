@@ -1,34 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-  <!-- Meta Pixel Code -->
-  <script>
-    !function (f, b, e, v, n, t, s) {
-      if (f.fbq) return; n = f.fbq = function () {
-        n.callMethod ?
-        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
-      };
-      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
-      n.queue = []; t = b.createElement(e); t.async = !0;
-      t.src = v; s = b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t, s)
-    }(window, document, 'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2191806538060069');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-      src="https://www.facebook.com/tr?id=2191806538060069&ev=PageView&noscript=1" /></noscript>
-  <!-- End Meta Pixel Code -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Depressão: Doença ou Possessão? — Guia Digital de Compreensão e Cuidado</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --white: #ffffff;
@@ -60,8 +38,8 @@
       --grad-cta-violent: linear-gradient(135deg, #16a34a 0%, #10b981 50%, #059669 100%);
       --grad-cta-violent-hover: linear-gradient(135deg, #15803d 0%, #059669 100%);
       --grad-hero: radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.28), transparent 44%),
-        radial-gradient(circle at 14% 86%, rgba(37, 99, 235, 0.32), transparent 48%),
-        #080c24;
+                   radial-gradient(circle at 14% 86%, rgba(37, 99, 235, 0.32), transparent 48%),
+                   #080c24;
       --radius-xs: 6px;
       --radius-sm: 10px;
       --radius-md: 16px;
@@ -70,15 +48,8 @@
       --shadow-float: 0 24px 58px rgba(8, 12, 36, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -91,14 +62,10 @@
     }
 
     @media (min-width: 820px) {
-      body {
-        padding-bottom: 0;
-      }
+      body { padding-bottom: 0; }
     }
 
-    .font-editorial {
-      font-family: 'Newsreader', Georgia, serif;
-    }
+    .font-editorial { font-family: 'Newsreader', Georgia, serif; }
 
     .wrap {
       width: 100%;
@@ -131,28 +98,13 @@
       transform: translateY(0);
     }
 
-    .reveal-delay-1 {
-      transition-delay: 0.08s;
-    }
-
-    .reveal-delay-2 {
-      transition-delay: 0.16s;
-    }
-
-    .reveal-delay-3 {
-      transition-delay: 0.24s;
-    }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
 
     @keyframes floatGentle {
-
-      0%,
-      100% {
-        transform: translateY(0px);
-      }
-
-      50% {
-        transform: translateY(-7px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
     }
 
     .float-slow {
@@ -160,13 +112,10 @@
     }
 
     @keyframes ctaViolentPulse {
-
-      0%,
-      100% {
+      0%, 100% {
         transform: scale(1);
         box-shadow: 0 14px 34px rgba(16, 185, 129, 0.5), 0 0 0 0 rgba(16, 185, 129, 0.65);
       }
-
       50% {
         transform: scale(1.018);
         box-shadow: 0 18px 42px rgba(16, 185, 129, 0.68), 0 0 0 12px rgba(16, 185, 129, 0);
@@ -174,14 +123,8 @@
     }
 
     @keyframes shineSweep {
-      0% {
-        left: -75%;
-      }
-
-      60%,
-      100% {
-        left: 130%;
-      }
+      0% { left: -75%; }
+      60%, 100% { left: 130%; }
     }
 
     .btn-cta-aggressive {
@@ -203,20 +146,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-
-      .reveal,
-      .reveal.is-visible {
+      .reveal, .reveal.is-visible {
         opacity: 1;
         transform: none;
         transition: none;
       }
-
-      .float-slow,
-      .marquee-track,
-      .btn-cta-aggressive,
-      .btn-cta-aggressive::after {
-        animation: none;
-      }
+      .float-slow, .marquee-track, .btn-cta-aggressive, .btn-cta-aggressive::after { animation: none; }
     }
 
     /* 1. Barra de Topo */
@@ -273,9 +208,7 @@
       transition: color 0.18s;
     }
 
-    .nav-menu a:hover {
-      color: var(--purple-300);
-    }
+    .nav-menu a:hover { color: var(--purple-300); }
 
     .nav-cta {
       text-decoration: none;
@@ -290,15 +223,10 @@
       white-space: nowrap;
     }
 
-    .nav-cta:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
+    .nav-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
 
     @media (min-width: 920px) {
-      .nav-menu {
-        display: flex;
-      }
+      .nav-menu { display: flex; }
     }
 
     /* 2. Hero Section com VSL */
@@ -310,9 +238,7 @@
     }
 
     @media (min-width: 900px) {
-      .hero {
-        padding: 64px 0 76px;
-      }
+      .hero { padding: 64px 0 76px; }
     }
 
     .hero-grid {
@@ -538,18 +464,11 @@
       text-transform: uppercase;
     }
 
-    .marquee-sep {
-      color: var(--purple-300);
-    }
+    .marquee-sep { color: var(--purple-300); }
 
     @keyframes marqueeMove {
-      0% {
-        transform: translateX(0);
-      }
-
-      100% {
-        transform: translateX(-50%);
-      }
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     /* Seções e Diagramação Editorial */
@@ -600,8 +519,7 @@
       color: var(--purple-300);
     }
 
-    .sec-light h2,
-    .sec-soft h2 {
+    .sec-light h2, .sec-soft h2 {
       font-size: clamp(1.65rem, 3.3vw, 2.3rem);
       font-weight: 800;
       color: var(--deep-950);
@@ -773,9 +691,7 @@
       color: var(--ink-light);
     }
 
-    .turn-box strong {
-      color: var(--purple-300);
-    }
+    .turn-box strong { color: var(--purple-300); }
 
     /* 4. Bloco de Entrega ("VOCÊ RECEBE NA HORA") */
     .deliver-card {
@@ -859,9 +775,7 @@
     }
 
     @media (min-width: 768px) {
-      .vs-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .vs-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .vs-box {
@@ -912,17 +826,8 @@
       gap: 10px;
     }
 
-    .x-ico {
-      color: var(--red-ink);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .v-ico {
-      color: var(--purple-600);
-      font-weight: 800;
-      flex-shrink: 0;
-    }
+    .x-ico { color: var(--red-ink); font-weight: 800; flex-shrink: 0; }
+    .v-ico { color: var(--purple-600); font-weight: 800; flex-shrink: 0; }
 
     /* 6. Benefícios (01 a 04) */
     .grid-4 {
@@ -932,9 +837,7 @@
     }
 
     @media (min-width: 720px) {
-      .grid-4 {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
     .card-b {
@@ -981,9 +884,7 @@
     }
 
     @media (min-width: 768px) {
-      .preview-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .preview-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .excerpt-card {
@@ -1034,9 +935,7 @@
     }
 
     @media (min-width: 768px) {
-      .fit-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .fit-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .fit-card {
@@ -1047,13 +946,8 @@
       box-shadow: var(--shadow-card);
     }
 
-    .fit-card.is-for {
-      border-top: 4px solid var(--purple-600);
-    }
-
-    .fit-card.not-for {
-      border-top: 4px solid #94a3b8;
-    }
+    .fit-card.is-for { border-top: 4px solid var(--purple-600); }
+    .fit-card.not-for { border-top: 4px solid #94a3b8; }
 
     .fit-card h3 {
       font-size: 1.08rem;
@@ -1125,9 +1019,7 @@
     }
 
     @media (min-width: 768px) {
-      .why-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .why-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .why-card {
@@ -1168,9 +1060,7 @@
       margin-bottom: 44px;
     }
 
-    .disclaimer-box strong {
-      color: var(--deep-950);
-    }
+    .disclaimer-box strong { color: var(--deep-950); }
 
     /* BLOCO FINAL DE DECISÃO / CTA VIOLENTO + PARCELAS + SELO 7 DIAS */
     .final-buy-box {
@@ -1408,9 +1298,7 @@
       gap: 12px;
     }
 
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
 
     details.faq-item summary::after {
       content: "+";
@@ -1419,9 +1307,7 @@
       color: var(--purple-600);
     }
 
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
+    details.faq-item[open] summary::after { content: "−"; }
 
     details.faq-item p {
       margin-top: 12px;
@@ -1449,9 +1335,7 @@
     }
 
     @media (min-width: 820px) {
-      .mobile-bar {
-        display: none;
-      }
+      .mobile-bar { display: none; }
     }
 
     .mobile-bar-price {
@@ -1518,13 +1402,27 @@
       transform: translateY(-2px);
     }
 
-    footer p+p {
-      margin-top: 6px;
-      color: #64748b;
-    }
+    footer p + p { margin-top: 6px; color: #64748b; }
   </style>
-</head>
 
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2191806538060069');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=2191806538060069&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
 <body>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -1558,19 +1456,15 @@
         </span>
         <h1>Pare de se cobrar como se fosse fraqueza. <span>Tenha clareza para atravessar os dias pesados.</span></h1>
         <p class="hero-sub">
-          Assista ao vídeo ao lado e veja por que a leitura direta, com passos práticos no seu ritmo, ajuda a unir
-          ciência, acolhimento e fé sem culpa.
+          Assista ao vídeo ao lado e veja por que a leitura direta, com passos práticos no seu ritmo, ajuda a unir ciência, acolhimento e fé sem culpa.
         </p>
 
         <div class="profile-tabs" role="tablist" aria-label="Selecione seu momento">
-          <button type="button" class="tab-btn active" data-tab="self" role="tab" aria-selected="true">Estou passando
-            por isso</button>
-          <button type="button" class="tab-btn" data-tab="family" role="tab" aria-selected="false">Quero ajudar
-            alguém</button>
+          <button type="button" class="tab-btn active" data-tab="self" role="tab" aria-selected="true">Estou passando por isso</button>
+          <button type="button" class="tab-btn" data-tab="family" role="tab" aria-selected="false">Quero ajudar alguém</button>
         </div>
         <p class="tab-feedback" id="tabFeedback">
-          <strong>Para você:</strong> entenda o que acontece por dentro sem rótulos de culpa, respeite seus limites e dê
-          micro-passos possíveis no seu tempo.
+          <strong>Para você:</strong> entenda o que acontece por dentro sem rótulos de culpa, respeite seus limites e dê micro-passos possíveis no seu tempo.
         </p>
 
         <div class="hero-cta-wrap">
@@ -1590,12 +1484,7 @@
       <div class="vsl-frame reveal is-visible reveal-delay-1">
         <div class="vsl-video-box">
           <div style="padding:75% 0 0 0;position:relative;">
-            <iframe id="vslPlayer"
-              src="https://player.vimeo.com/video/1253756480?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1"
-              frameborder="0"
-              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              style="position:absolute;top:0;left:0;width:100%;height:100%;" title="VSL"></iframe>
+            <iframe id="vslPlayer" src="https://player.vimeo.com/video/1253756480?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="VSL"></iframe>
           </div>
         </div>
         <div class="vsl-footer">
@@ -1644,25 +1533,18 @@
 
           <div class="story-paragraphs" style="margin-top: 16px;">
             <p>
-              Por fora, parecia que a parte mais difícil tinha acabado no instante em que o impacto passou e eu
-              sobrevivi. Mas quem já passou por um <strong>acidente grave nos Estados Unidos</strong>, longe de casa e
-              encarando a possibilidade real de perder a vida, sabe que o choque não termina quando a emergência acaba.
+              Por fora, parecia que a parte mais difícil tinha acabado no instante em que o impacto passou e eu sobrevivi. Mas quem já passou por um <strong>acidente grave nos Estados Unidos</strong>, longe de casa e encarando a possibilidade real de perder a vida, sabe que o choque não termina quando a emergência acaba.
             </p>
             <p>
-              Depois que o corpo começou a tentar se recuperar, veio o peso silencioso: noites difíceis, cansaço que não
-              ia embora, lembranças que insistiam em voltar e uma sensação de desconexão que eu não conseguia explicar
-              para quem olhava de fora e achava que eu deveria estar apenas “alegre por estar vivo”.
+              Depois que o corpo começou a tentar se recuperar, veio o peso silencioso: noites difíceis, cansaço que não ia embora, lembranças que insistiam em voltar e uma sensação de desconexão que eu não conseguia explicar para quem olhava de fora e achava que eu deveria estar apenas “alegre por estar vivo”.
             </p>
             <p>
-              Nesse processo, enfrentei a confusão de muitos ao redor — entre achar que era simples falta de força,
-              cobrar reação rápida ou reduzir tudo a um rótulo espiritual sem escuta. Foi caminhando por essa dor real
-              que nasceu a necessidade de escrever com honestidade, sem julgamentos e com equilíbrio.
+              Nesse processo, enfrentei a confusão de muitos ao redor — entre achar que era simples falta de força, cobrar reação rápida ou reduzir tudo a um rótulo espiritual sem escuta. Foi caminhando por essa dor real que nasceu a necessidade de escrever com honestidade, sem julgamentos e com equilíbrio.
             </p>
           </div>
 
           <div class="story-highlight">
-            <strong>Por que este guia existe:</strong> para que você ou alguém que você ama não enfrente dias pesados no
-            escuro, confundindo dor profunda com fraqueza moral ou falta de fé.
+            <strong>Por que este guia existe:</strong> para que você ou alguém que você ama não enfrente dias pesados no escuro, confundindo dor profunda com fraqueza moral ou falta de fé.
           </div>
         </div>
       </div>
@@ -1677,8 +1559,7 @@
           <span class="sec-kicker-dark">COMPREENSÃO SEM JULGAMENTO</span>
           <h2>O que pesa por dentro nem sempre aparece por fora.</h2>
           <p class="lead-dark" style="margin-top: 12px;">
-            Muita gente acorda, cumpre horários, sorri por educação e diz que está tudo bem — enquanto enfrenta um peso
-            silencioso que poucos enxergam.
+            Muita gente acorda, cumpre horários, sorri por educação e diz que está tudo bem — enquanto enfrenta um peso silencioso que poucos enxergam.
           </p>
 
           <div class="pills-row">
@@ -1692,16 +1573,13 @@
 
           <div class="turn-box">
             <p>
-              <strong>Entender o que está acontecendo e ter um norte simples ajuda a não caminhar no escuro.</strong>
-              Quando a dor deixa de ser confundida com falta de caráter ou ausência de fé, abre-se espaço para um
-              cuidado real e humano.
+              <strong>Entender o que está acontecendo e ter um norte simples ajuda a não caminhar no escuro.</strong> Quando a dor deixa de ser confundida com falta de caráter ou ausência de fé, abre-se espaço para um cuidado real e humano.
             </p>
           </div>
         </div>
 
         <div class="illustration-frame reveal reveal-delay-1 float-slow">
-          <svg viewBox="0 0 320 260" width="100%" height="auto" role="img"
-            aria-label="Ilustração simbólica de clareza, luz e cuidado em tons de azul e roxo">
+          <svg viewBox="0 0 320 260" width="100%" height="auto" role="img" aria-label="Ilustração simbólica de clareza, luz e cuidado em tons de azul e roxo">
             <defs>
               <linearGradient id="skyOrb" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#2563eb" stop-opacity="0.18" />
@@ -1714,10 +1592,8 @@
             </defs>
             <rect x="8" y="8" width="304" height="244" rx="16" fill="#ffffff" stroke="#dce3f8" />
             <circle cx="160" cy="112" r="76" fill="url(#skyOrb)" />
-            <circle cx="160" cy="112" r="46" fill="#eef2ff" stroke="#c4b5fd" stroke-width="1.5"
-              stroke-dasharray="4 4" />
-            <path d="M160 218 C158 175, 160 135, 162 82" fill="none" stroke="url(#leafGrad)" stroke-width="3.5"
-              stroke-linecap="round" />
+            <circle cx="160" cy="112" r="46" fill="#eef2ff" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="4 4" />
+            <path d="M160 218 C158 175, 160 135, 162 82" fill="none" stroke="url(#leafGrad)" stroke-width="3.5" stroke-linecap="round" />
             <path d="M160 162 C132 156, 112 136, 114 114 C136 116, 152 134, 160 162 Z" fill="#2563eb" opacity="0.88" />
             <path d="M161 136 C188 128, 208 108, 206 86 C184 90, 168 108, 161 136 Z" fill="#6d28d9" opacity="0.88" />
             <path d="M162 96 C154 74, 162 56, 174 48 C178 68, 172 84, 162 96 Z" fill="#8b5cf6" />
@@ -1734,8 +1610,7 @@
     <div class="wrap">
       <div class="deliver-card reveal">
         <div class="cover-art-wrap float-slow">
-          <svg viewBox="0 0 260 360" width="100%" height="auto" role="img"
-            aria-label="Capa digital do guia Depressão: Doença ou Possessão? de Bruno Borges">
+          <svg viewBox="0 0 260 360" width="100%" height="auto" role="img" aria-label="Capa digital do guia Depressão: Doença ou Possessão? de Bruno Borges">
             <defs>
               <linearGradient id="coverBg" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#1d4ed8" />
@@ -1745,24 +1620,17 @@
             </defs>
             <rect width="260" height="360" fill="url(#coverBg)" />
             <rect x="14" y="14" width="232" height="332" rx="10" fill="none" stroke="rgba(196,181,253,0.35)" />
-            <text x="28" y="44" fill="#c4b5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="9"
-              font-weight="800" letter-spacing="1.4">FÉ • CIÊNCIA • AMOR • ESPERANÇA</text>
-            <text x="28" y="96" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="23"
-              font-weight="800">DEPRESSÃO</text>
-            <text x="28" y="122" fill="#93c5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="14"
-              font-weight="700">DOENÇA OU POSSESSÃO?</text>
+            <text x="28" y="44" fill="#c4b5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800" letter-spacing="1.4">FÉ • CIÊNCIA • AMOR • ESPERANÇA</text>
+            <text x="28" y="96" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="23" font-weight="800">DEPRESSÃO</text>
+            <text x="28" y="122" fill="#93c5fd" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700">DOENÇA OU POSSESSÃO?</text>
             <line x1="28" y1="138" x2="148" y2="138" stroke="#c4b5fd" stroke-width="2" />
-            <text x="28" y="164" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Análise
-              clara e humana sobre</text>
-            <text x="28" y="179" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">a dor que
-              muitos enfrentam</text>
-            <text x="28" y="194" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">em
-              silêncio.</text>
+            <text x="28" y="164" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Análise clara e humana sobre</text>
+            <text x="28" y="179" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">a dor que muitos enfrentam</text>
+            <text x="28" y="194" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">em silêncio.</text>
             <circle cx="130" cy="248" r="34" fill="rgba(255,255,255,0.08)" stroke="rgba(196,181,253,0.45)" />
             <path d="M130 225 V271 M114 241 H146" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
             <line x1="28" y1="306" x2="232" y2="306" stroke="rgba(255,255,255,0.2)" />
-            <text x="28" y="326" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11"
-              font-weight="700" letter-spacing="1">BRUNO BORGES</text>
+            <text x="28" y="326" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="1">BRUNO BORGES</text>
           </svg>
         </div>
 
@@ -1773,16 +1641,11 @@
             O que você encontra na prática ao liberar seu acesso digital:
           </p>
           <ul class="check-ul">
-            <li><span class="ck-dark">✓</span><span>Entender sinais e gatilhos comuns sem confundir tristeza passageira,
-                quadro clínico ou questões espirituais.</span></li>
-            <li><span class="ck-dark">✓</span><span>Reduzir a autocobrança em dias difíceis e lidar melhor com
-                pensamentos pesados.</span></li>
-            <li><span class="ck-dark">✓</span><span>Construir micro-hábitos viáveis para quando a energia está baixa,
-                sem exigir perfeição.</span></li>
-            <li><span class="ck-dark">✓</span><span>Comunicar o que sente sem se sentir um peso — e saber acolher quem
-                está próximo com escuta real.</span></li>
-            <li><span class="ck-dark">✓</span><span>Saber quando e como buscar apoio profissional, unindo ciência, rede
-                de apoio e fé com equilíbrio.</span></li>
+            <li><span class="ck-dark">✓</span><span>Entender sinais e gatilhos comuns sem confundir tristeza passageira, quadro clínico ou questões espirituais.</span></li>
+            <li><span class="ck-dark">✓</span><span>Reduzir a autocobrança em dias difíceis e lidar melhor com pensamentos pesados.</span></li>
+            <li><span class="ck-dark">✓</span><span>Construir micro-hábitos viáveis para quando a energia está baixa, sem exigir perfeição.</span></li>
+            <li><span class="ck-dark">✓</span><span>Comunicar o que sente sem se sentir um peso — e saber acolher quem está próximo com escuta real.</span></li>
+            <li><span class="ck-dark">✓</span><span>Saber quando e como buscar apoio profissional, unindo ciência, rede de apoio e fé com equilíbrio.</span></li>
           </ul>
         </div>
       </div>
@@ -1867,8 +1730,7 @@
         <span class="sec-kicker-dark">POR DENTRO DAS PÁGINAS</span>
         <h2>Veja o tom direto e acolhedor que você encontra na leitura</h2>
         <p class="lead-dark">
-          Cada capítulo traz reflexões curtas, blocos <em>"Pare e Reflita"</em> e princípios práticos para aplicar sem
-          sobrecarga:
+          Cada capítulo traz reflexões curtas, blocos <em>"Pare e Reflita"</em> e princípios práticos para aplicar sem sobrecarga:
         </p>
       </div>
 
@@ -1878,10 +1740,8 @@
             <span class="excerpt-label">Capítulo 01 • Quando a dor grita em silêncio</span>
             <span style="font-size: 0.75rem; color: var(--ink-muted); font-weight: 600;">Páginas de reflexão</span>
           </div>
-          <blockquote class="font-editorial">“Você não é definido pela sua dor. Você não é um fracasso porque está
-            enfrentando um tempo difícil.”</blockquote>
-          <p>Uma abordagem que diferencia a identidade da pessoa do momento difícil que ela atravessa, aliviando a culpa
-            desnecessária.</p>
+          <blockquote class="font-editorial">“Você não é definido pela sua dor. Você não é um fracasso porque está enfrentando um tempo difícil.”</blockquote>
+          <p>Uma abordagem que diferencia a identidade da pessoa do momento difícil que ela atravessa, aliviando a culpa desnecessária.</p>
         </div>
 
         <div class="excerpt-card reveal reveal-delay-1">
@@ -1889,8 +1749,7 @@
             <span class="excerpt-label">Capítulo 08 • Quando ciência e fé caminham juntas</span>
             <span style="font-size: 0.75rem; color: var(--ink-muted); font-weight: 600;">Equilíbrio prático</span>
           </div>
-          <blockquote class="font-editorial">“A restauração costuma acontecer quando diferentes cuidados trabalham
-            juntos. Nunca despreze os pequenos avanços.”</blockquote>
+          <blockquote class="font-editorial">“A restauração costuma acontecer quando diferentes cuidados trabalham juntos. Nunca despreze os pequenos avanços.”</blockquote>
           <p>Mostra na prática como acompanhamento médico, terapia, apoio familiar e fé cooperam sem competição.</p>
         </div>
       </div>
@@ -1909,24 +1768,18 @@
         <div class="fit-card is-for reveal">
           <h3>✓ É para você se…</h3>
           <ul class="check-ul">
-            <li><span class="ck-light">✓</span><span>Quer entender melhor o que sente ou o que alguém próximo está
-                passando.</span></li>
-            <li><span class="ck-light">✓</span><span>Busca leitura simples e sem enrolação, fácil de acompanhar mesmo
-                cansado.</span></li>
-            <li><span class="ck-light">✓</span><span>Quer passos aplicáveis à rotina real e equilíbrio
-                responsável.</span></li>
+            <li><span class="ck-light">✓</span><span>Quer entender melhor o que sente ou o que alguém próximo está passando.</span></li>
+            <li><span class="ck-light">✓</span><span>Busca leitura simples e sem enrolação, fácil de acompanhar mesmo cansado.</span></li>
+            <li><span class="ck-light">✓</span><span>Quer passos aplicáveis à rotina real e equilíbrio responsável.</span></li>
           </ul>
         </div>
 
         <div class="fit-card not-for reveal reveal-delay-1">
           <h3>✕ Não é para você se…</h3>
           <ul class="check-ul">
-            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Procura promessa de cura
-                instantânea ou fórmula mágica.</span></li>
-            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Quer substituir acompanhamento
-                médico ou psicológico especializado.</span></li>
-            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Não quer lidar com mudanças
-                graduais no ritmo possível.</span></li>
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Procura promessa de cura instantânea ou fórmula mágica.</span></li>
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Quer substituir acompanhamento médico ou psicológico especializado.</span></li>
+            <li><span class="x-ico" style="color:#991b1b; margin-top:2px;">✕</span><span>Não quer lidar com mudanças graduais no ritmo possível.</span></li>
           </ul>
         </div>
       </div>
@@ -1965,8 +1818,7 @@
           <span class="step-badge">03</span>
           <div>
             <h3>Pequenos hábitos e relações no dia a dia</h3>
-            <p>O papel do perdão, como apoiar quem sofre sem minimizar a dor e o esclarecimento entre doença e
-              espiritualidade.</p>
+            <p>O papel do perdão, como apoiar quem sofre sem minimizar a dor e o esclarecimento entre doença e espiritualidade.</p>
           </div>
         </div>
 
@@ -2011,10 +1863,7 @@
 
       <div class="disclaimer-box reveal">
         <p>
-          <strong>Aviso importante:</strong> Este material tem caráter educativo e informativo e não substitui
-          acompanhamento médico, psicológico ou psiquiátrico. Em momentos de crise, sofrimento intenso ou risco de
-          autoextermínio, procure ajuda profissional imediatamente. No Brasil, você pode ligar gratuitamente para o
-          <strong>CVV (188)</strong> — atendimento 24 horas, sigiloso — ou buscar a UBS ou CAPS mais próximo.
+          <strong>Aviso importante:</strong> Este material tem caráter educativo e informativo e não substitui acompanhamento médico, psicológico ou psiquiátrico. Em momentos de crise, sofrimento intenso ou risco de autoextermínio, procure ajuda profissional imediatamente. No Brasil, você pode ligar gratuitamente para o <strong>CVV (188)</strong> — atendimento 24 horas, sigiloso — ou buscar a UBS ou CAPS mais próximo.
         </p>
       </div>
 
@@ -2042,16 +1891,14 @@
           <span class="price-note">Acesso imediato no celular, tablet ou computador logo após confirmar</span>
         </div>
 
-        <a href="https://pay.kiwify.com.br/crl2dzB" target="_blank" rel="noopener noreferrer"
-          class="btn-primary btn-cta-aggressive js-checkout">
+        <a href="https://pay.kiwify.com.br/crl2dzB" target="_blank" rel="noopener noreferrer" class="btn-primary btn-cta-aggressive js-checkout">
           <span class="btn-primary-main">QUERO MEU ACESSO AGORA POR 6X DE R$ 5,57 →</span>
           <span class="btn-primary-sub">Ou R$ 29,70 à vista • Entrega imediata e 100% segura via Kiwify</span>
         </a>
 
         <!-- SELO DE 7 DIAS DE GARANTIA -->
         <div class="guarantee-box">
-          <svg class="guarantee-seal-svg" viewBox="0 0 120 120" role="img"
-            aria-label="Selo de 7 Dias de Garantia Incondicional">
+          <svg class="guarantee-seal-svg" viewBox="0 0 120 120" role="img" aria-label="Selo de 7 Dias de Garantia Incondicional">
             <defs>
               <linearGradient id="goldSeal" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#fde68a" />
@@ -2064,23 +1911,16 @@
               </linearGradient>
             </defs>
             <circle cx="60" cy="60" r="56" fill="url(#goldSeal)" />
-            <circle cx="60" cy="60" r="49" fill="url(#innerSeal)" stroke="#fde68a" stroke-width="1.5"
-              stroke-dasharray="3 2" />
-            <text x="60" y="34" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif"
-              font-size="8.5" font-weight="800" letter-spacing="1.2">GARANTIA</text>
-            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif"
-              font-size="34" font-weight="800">7</text>
-            <text x="60" y="84" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif"
-              font-size="10.5" font-weight="800" letter-spacing="1.4">DIAS</text>
-            <text x="60" y="98" text-anchor="middle" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif"
-              font-size="7" font-weight="700" letter-spacing="0.8">100% SEGURO</text>
+            <circle cx="60" cy="60" r="49" fill="url(#innerSeal)" stroke="#fde68a" stroke-width="1.5" stroke-dasharray="3 2" />
+            <text x="60" y="34" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.2">GARANTIA</text>
+            <text x="60" y="68" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="34" font-weight="800">7</text>
+            <text x="60" y="84" text-anchor="middle" fill="#fbbf24" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.4">DIAS</text>
+            <text x="60" y="98" text-anchor="middle" fill="#e0e7ff" font-family="Plus Jakarta Sans, sans-serif" font-size="7" font-weight="700" letter-spacing="0.8">100% SEGURO</text>
           </svg>
           <div class="guarantee-text">
             <strong>Garantia Incondicional de 7 Dias • Risco Zero</strong>
             <p>
-              Leia, aplique e avalie o guia com calma. Se dentro de <strong>7 dias</strong> você sentir que o material
-              não ajudou, basta solicitar o reembolso na Kiwify e devolvemos <strong>100% do seu dinheiro</strong>, sem
-              burocracia e sem perguntas.
+              Leia, aplique e avalie o guia com calma. Se dentro de <strong>7 dias</strong> você sentir que o material não ajudou, basta solicitar o reembolso na Kiwify e devolvemos <strong>100% do seu dinheiro</strong>, sem burocracia e sem perguntas.
             </p>
           </div>
         </div>
@@ -2105,28 +1945,22 @@
       <div class="faq-list reveal">
         <details class="faq-item">
           <summary>“E se eu estiver cansado demais para ler um livro inteiro?”</summary>
-          <p>O material foi pensado para dias de pouca energia: capítulos organizados com clareza, leitura direta e
-            pausas <em>"Pare e Reflita"</em> para você avançar um pouco de cada vez, sem pressão.</p>
+          <p>O material foi pensado para dias de pouca energia: capítulos organizados com clareza, leitura direta e pausas <em>"Pare e Reflita"</em> para você avançar um pouco de cada vez, sem pressão.</p>
         </details>
 
         <details class="faq-item">
           <summary>“Isso vai dizer que depressão é só falta de fé ou só questão espiritual?”</summary>
-          <p>Não. O guia rejeita os extremos e mostra com equilíbrio o que a ciência observa, o que as Escrituras
-            ensinam e por que o cuidado integral respeita corpo, mente, emoções e espiritualidade.</p>
+          <p>Não. O guia rejeita os extremos e mostra com equilíbrio o que a ciência observa, o que as Escrituras ensinam e por que o cuidado integral respeita corpo, mente, emoções e espiritualidade.</p>
         </details>
 
         <details class="faq-item">
           <summary>“Substitui médico, psicólogo ou remédio?”</summary>
-          <p>De forma alguma. Ele tem caráter educativo e reflexivo e incentiva ativamente o acompanhamento médico e
-            psicológico quando necessário.</p>
+          <p>De forma alguma. Ele tem caráter educativo e reflexivo e incentiva ativamente o acompanhamento médico e psicológico quando necessário.</p>
         </details>
 
         <details class="faq-item">
           <summary>“Como funciona o pagamento, parcelamento e a garantia de 7 dias?”</summary>
-          <p>Você pode pagar <strong>R$ 29,70 à vista</strong> (PIX ou cartão) ou parcelar no cartão em até <strong>6x
-              de R$ 5,57</strong> (também disponível em 2x de R$ 15,63, 3x de R$ 10,60, 4x de R$ 8,09 ou 5x de R$ 6,58).
-            O acesso digital chega na hora e você tem <strong>7 dias de garantia incondicional</strong> para pedir
-            reembolso integral se não ficar satisfeito.</p>
+          <p>Você pode pagar <strong>R$ 29,70 à vista</strong> (PIX ou cartão) ou parcelar no cartão em até <strong>6x de R$ 5,57</strong> (também disponível em 2x de R$ 15,63, 3x de R$ 10,60, 4x de R$ 8,09 ou 5x de R$ 6,58). O acesso digital chega na hora e você tem <strong>7 dias de garantia incondicional</strong> para pedir reembolso integral se não ficar satisfeito.</p>
         </details>
       </div>
     </div>
@@ -2135,10 +1969,8 @@
   <!-- RODAPÉ COM INSTAGRAM -->
   <footer>
     <div class="wrap">
-      <a href="https://www.instagram.com/apbrunoborges" target="_blank" rel="noopener noreferrer"
-        class="footer-insta-link" aria-label="Instagram oficial de Bruno Borges">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="https://www.instagram.com/apbrunoborges" target="_blank" rel="noopener noreferrer" class="footer-insta-link" aria-label="Instagram oficial de Bruno Borges">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
           <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
           <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -2157,7 +1989,7 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       progressEl.style.width = pct + '%';
-    }, {passive: true});
+    }, { passive: true });
 
     const reveals = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
@@ -2168,7 +2000,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, {threshold: 0.12});
+      }, { threshold: 0.12 });
       reveals.forEach((el) => observer.observe(el));
     } else {
       reveals.forEach((el) => el.classList.add('is-visible'));
@@ -2207,13 +2039,13 @@
             isMuted = false;
             vslSoundBtn.textContent = '🔇 Silenciar';
             vslStatus.textContent = 'Áudio ativado';
-          }).catch(() => { });
+          }).catch(() => {});
         } else {
           vimeoPlayer.setMuted(true).then(() => {
             isMuted = true;
             vslSoundBtn.textContent = '🔊 Ativar som';
             vslStatus.textContent = 'Vídeo iniciado sem áudio — clique para ativar o som';
-          }).catch(() => { });
+          }).catch(() => {});
         }
       });
     }
@@ -2221,11 +2053,10 @@
     document.querySelectorAll('.js-checkout').forEach((link) => {
       link.addEventListener('click', () => {
         if (typeof fbq === 'function') {
-          fbq('track', 'InitiateCheckout', {value: 29.70, currency: 'BRL'});
+          fbq('track', 'InitiateCheckout', { value: 29.70, currency: 'BRL' });
         }
       });
     });
   </script>
 </body>
-
 </html>
