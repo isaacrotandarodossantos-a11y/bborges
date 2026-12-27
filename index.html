@@ -81,7 +81,6 @@
     .hero-vsl{grid-column:2;grid-row:1;min-width:0;width:100%;max-width:400px;justify-self:end;align-self:center}
     .vsl-frame{background:#140e1c;border:1px solid #ffffff35;border-radius:16px;overflow:hidden;box-shadow:0 24px 65px #11091f66}
     .vsl-screen{width:100%;aspect-ratio:1080/1908;background:#000;overflow:hidden}
-    #vsl-fit{display:none}
     #video-slot{display:block;width:100%;height:100%;border:0}
     .vsl-poster{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;padding:0;overflow:hidden;background:#34243e;color:#fff;cursor:pointer;text-align:left;isolation:isolate}
     .vsl-poster:focus-visible{outline-offset:-5px}
@@ -264,9 +263,7 @@ html.sample-dialog-open{overflow:hidden}
   .vsl-frame{border-radius:16px;box-shadow:0 8px 24px #10071d66}
   .vsl-footer{padding:2px 9px;gap:4px;justify-content:space-between;font-size:.72rem}
   .vsl-footer a{min-height:36px}
-  .vsl-footer .sound-hint{display:none}
-  #vsl-fit{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;color:white;font:inherit;font-weight:700;cursor:pointer}
-  .vsl-frame.fit-quarter #video-slot{transform-origin:0 0;transform:scale(2)}
+  .vsl-footer .sound-detail{display:none}
   .purchase .hero-price{font-size:1.85rem}
   .purchase .btn.js-checkout{min-height:52px;justify-content:center;margin-top:8px}
   .purchase .trust{justify-content:center}
@@ -297,13 +294,12 @@ html.sample-dialog-open{overflow:hidden}
         </div>
       </div>
       <section class="hero-vsl" id="vsl" aria-label="Apresentação do e-book em vídeo">
-        <div class="vsl-frame fit-quarter">
+        <div class="vsl-frame">
           <div class="vsl-screen">
             <iframe id="video-slot" src="https://player.vimeo.com/video/1253756480?h=c6a1cb45b0&amp;transparent=0&amp;autoplay=1&amp;muted=1&amp;playsinline=1&amp;dnt=1" title="Apresentação de Bruno Borges" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
           </div>
           <div class="vsl-footer">
-            <span class="sound-hint">Ative o som para assistir à apresentação</span>
-            <button type="button" id="vsl-fit" aria-controls="video-slot">Ver vídeo inteiro</button>
+            <span>Ative o som<span class="sound-detail"> para assistir à apresentação</span></span>
             <a href="https://vimeo.com/1253756480" target="_blank" rel="noopener noreferrer">Abrir no Vimeo ↗</a>
           </div>
         </div>
@@ -564,11 +560,6 @@ html.sample-dialog-open{overflow:hidden}
   <script>
     (() => {
       'use strict';
-      const fitButton = document.getElementById('vsl-fit');
-      fitButton.addEventListener('click', () => {
-        const expanded = fitButton.closest('.vsl-frame').classList.toggle('fit-quarter');
-        fitButton.textContent = expanded ? 'Ver vídeo inteiro' : 'Preencher tela';
-      });
       // Configuração preservada, não ativa: esta página trata de saúde mental e fé.
       // O Pixel padrão pode compartilhar URL/referrer e inferir dados sensíveis.
       // Não carregar fbq, enviar eventos, armazenar cookies nem instalar CAPI no cliente.
