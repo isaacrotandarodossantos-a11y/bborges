@@ -261,6 +261,7 @@ html.sample-dialog-open{overflow:hidden}
 </style>
 </head>
 <body>
+
   <a href="#main" class="skip">Ir para o conteúdo</a>
   <header class="hero dark">
     <div class="wrap hero-grid" id="inicio">
@@ -532,17 +533,11 @@ html.sample-dialog-open{overflow:hidden}
       </div>
       <div>
         <p><strong>Aviso de responsabilidade:</strong> material educacional e reflexivo, não destinado a diagnosticar ou tratar condições de saúde. Se houver necessidade, procure atendimento profissional qualificado.</p>
-        <details class="privacy"><summary>Privacidade e serviços externos</summary><p>O Vimeo carrega ao reproduzir o vídeo. A Kiwify processa o pagamento e pode receber códigos de campanha. Com sua autorização, o Pixel da Meta usa cookies e envia a URL, dados do navegador e eventos de visita, rolagem, visualização da oferta e cliques em vídeo, amostras e compra para medir anúncios. Sua escolha fica salva neste navegador por 180 dias. Você pode alterar a escolha a qualquer momento.</p></details>
-<button id="preferences" style="background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer">Preferências de cookies</button>
-<div hidden id="consent" style="margin-top:10px">
-<p>Autorizar o Pixel da Meta a medir visitas e interações com cookies de publicidade?</p>
-<div style="display:flex;gap:8px"><button id="deny">Recusar</button><button id="accept">Aceitar</button></div></div>
-<small role="status" id="choice-status"></small>
+        <details class="privacy"><summary>Privacidade e serviços externos</summary><p>O Vimeo carrega ao reproduzir o vídeo. A Kiwify processa o pagamento e pode receber códigos de campanha. O Pixel da Meta usa cookies e envia a URL, dados do navegador e eventos de visita, rolagem, visualização da oferta e cliques em vídeo, amostras e compra para medir anúncios.</p></details>
       </div>
     </div>
   </footer>
 
-<style>#consent button{flex:1;cursor:pointer;padding:12px;background:#f3ebff;color:#281735;border:0;border-radius:9px;font-weight:bold}</style>
   <script>
     (() => {
       'use strict';
@@ -580,7 +575,6 @@ html.sample-dialog-open{overflow:hidden}
       byId('playIntro').onclick = function(){
         this.replaceWith(byId('intro').content.cloneNode(true));
       };
-      const banner = byId('consent'), key = 'bb.ads.v2';
       const sent = new Set(), pending = new Map();
       let allowed=false, initialized=false, loading=false;
       const id = config.pixelId;
@@ -596,7 +590,7 @@ html.sample-dialog-open{overflow:hidden}
       }
       function startPixel(){
         if(!allowed || loading || document.prerendering) return;
-        if(initialized){window.fbq('consent','grant');debug.status='ativo';return}
+        if(initialized)return;
         // Só a página da oferta. Nenhum título, texto digitado ou dado de comprador.
         if(!['brunoborges.shop','www.brunoborges.shop'].includes(location.hostname) || location.protocol!=='https:' ||
            !['/','/index.html'].includes(location.pathname)){debug.status='fora-do-dominio';return}
@@ -612,7 +606,6 @@ html.sample-dialog-open{overflow:hidden}
           if(!allowed || initialized) return;
           const fb=window.fbq;
           if(typeof fb!=='function'){debug.status='indisponível';return}
-          fb('consent','grant');
           fb('set','autoConfig',false,id);
           if(!fb.getState?.()?.pixels?.some(p=>String(p.id)===id)) fb('init',id);
           initialized=true; debug.status='iniciado';
@@ -631,29 +624,18 @@ html.sample-dialog-open{overflow:hidden}
         script.onerror=()=>{loading=false;debug.status='indisponível';if(window.fbq===n){delete window.fbq;delete window._fbq}};
         document.head.append(script);
       }
-      function applyChoice(yes){
-        allowed=yes;
-        byId('choice-status').textContent=yes?'Cookies de publicidade autorizados.':'Cookies de publicidade desativados.';
-        if(yes){startPixel();measure();return}
-        pending.clear();debug.status='recusado';
-        if(window.fbq) window.fbq('consent','revoke');
-      }
-      function choose(yes){
-        banner.hidden=true;
-        try{localStorage.setItem(key,JSON.stringify({yes,until:Date.now()+180*86400000}))}catch{}
-        applyChoice(yes);
-      }
-      byId('preferences').onclick=()=>{banner.hidden=false;byId('deny').focus()};
-      byId('accept').onclick=()=>choose(true);
-      byId('deny').onclick=()=>choose(false);
       function restore(){
-        let saved;
-        try{saved=JSON.parse(localStorage.getItem(key))}catch{}
-        banner.hidden=true;
-        const valid=!!(saved && saved.until>Date.now() && typeof saved.yes==='boolean');
-        applyChoice(Boolean(valid && saved.yes));
+        let refused=false;
+        try {
+          refused=['bb.ads.v1','bb.ads.v2'].some(key=>{
+            const saved=JSON.parse(localStorage.getItem(key));
+            return saved?.yes===false && saved.until>Date.now();
+          });
+        } catch {}
+        allowed=!refused && navigator.globalPrivacyControl!==true;
+        if(allowed){startPixel();measure()}
+        else debug.status='desativado';
       }
-      window.addEventListener('storage',e=>{if(!e.key||e.key===key)restore()});
       document.addEventListener('prerenderingchange',startPixel);
       window.addEventListener('online',()=>{if(!initialized)startPixel()});
       document.addEventListener('click',e=>{
